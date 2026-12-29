@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo de productos hecho con Java, Spring Boot y JWT.">
+    <title>Catálogo de productos</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <header class="top">
+        <div class="wrap top-row">
+            <h1>Catálogo de productos</h1>
+            <nav>
+                <a href="/swagger-ui.html" target="_blank" rel="noopener">Documentación de la API</a>
+                <span id="user" hidden></span>
+                <button id="login-open" class="plain" type="button">Entrar</button>
+                <button id="logout" class="plain" type="button" hidden>Salir</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <form id="filters" class="filters">
+            <label class="wide">Buscar
+                <input type="search" name="keyword" placeholder="Nombre del producto">
+            </label>
+            <label>Categoría
+                <select name="categoryId"><option value="">Todas</option></select>
+            </label>
+            <label>Precio mínimo
+                <input type="number" name="minPrice" min="0" step="0.01">
+            </label>
+            <label>Precio máximo
+                <input type="number" name="maxPrice" min="0" step="0.01">
+            </label>
+            <label>Ordenar por
+                <select name="sort">
+                    <option value="id,desc">Más nuevos</option>
+                    <option value="price,asc">Precio: de menor a mayor</option>
+                    <option value="price,desc">Precio: de mayor a menor</option>
+                    <option value="name,asc">Nombre</option>
+                </select>
+            </label>
+            <label class="check"><input type="checkbox" name="inStock" value="true"> Solo con stock</label>
+        </form>
+
+        <div class="bar">
+            <p id="count" role="status"></p>
+            <button id="new" type="button" hidden>Añadir producto</button>
+        </div>
+        <p id="message" class="message" role="alert" hidden></p>
+        <ul id="products" class="grid"></ul>
+        <div class="pages">
+            <button id="prev" class="plain" type="button">Anterior</button>
+            <span id="page"></span>
+            <button id="next" class="plain" type="button">Siguiente</button>
+        </div>
+    </main>
+
+    <dialog id="login-dialog">
+        <form id="login-form">
+            <h2>Entrar</h2>
+            <p>Solo un administrador puede cambiar el catálogo.</p>
+            <label>Usuario <input name="username" autocomplete="username" required></label>
+            <label>Contraseña <input name="password" type="password" autocomplete="current-password" required></label>
+            <p class="form-error" role="alert"></p>
+            <div class="actions">
+                <button class="plain" type="button" data-close>Cancelar</button>
+                <button type="submit">Entrar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="product-dialog">
+        <form id="product-form">
+            <h2 id="product-title"></h2>
+            <label>Nombre <input name="name" maxlength="120" required></label>
+            <label>Descripción <textarea name="description" maxlength="255" rows="3" required></textarea></label>
+            <div class="two">
+                <label>Precio (€) <input name="price" type="number" min="0.01" max="99999999" step="0.01" required></label>
+                <label>Unidades <input name="stockQuantity" type="number" min="0" max="2147483647" step="1" required></label>
+            </div>
+            <label>Categoría <select name="categoryId" required></select></label>
+            <p class="form-error" role="alert"></p>
+            <div class="actions">
+                <button class="plain" type="button" data-close>Cancelar</button>
+                <button type="submit">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>
